@@ -1,0 +1,36 @@
+# ============================================
+# RSI TRACKER BOT - Requirements
+# ============================================
+# pip install -r requirements.txt
+
+# Environment + Config Validation
+python-dotenv>=1.0.0,<2.0.0
+pydantic>=2.0.0,<3.0.0
+
+# Binance API (Old Data)
+ccxt>=4.0.0,<5.0.0
+
+# Binance WebSocket (Live Data) - UNICORN
+unicorn-binance-websocket-api>=2.8.0,<3.0.0
+unicorn-fy>=0.17.2,<0.18.0
+
+# Async Database (Thread-Safe)
+aiosqlite>=0.19.0,<0.21.0
+
+# Async HTTP
+aiohttp>=3.9.0,<4.0.0
+
+# Fast JSON parsing (C-accelerated)
+ujson>=5.9.0,<6.0.0
+
+# Fast event loop (tips.md 1.2) - Linux/macOS only, auto-skipped on Windows
+uvloop>=0.19.0,<0.20.0; sys_platform != 'win32'
+
+# Optional DNS accelerator — Linux/macOS only.
+# On Windows aiodns often breaks aiohttp ("Could not contact DNS servers")
+# even when system DNS works; bot forces ThreadedResolver regardless.
+aiodns>=3.0.0,<4.0.0; sys_platform != 'win32'
+
+# Testing
+pytest>=8.0.0,<9.0.0
+pytest-asyncio>=0.23.0,<0.24.0
